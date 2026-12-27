@@ -1,0 +1,7 @@
+{
+  "name": "roblox-dev-brain",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {"test": "node tools/check.mjs", "preview": "npm test && python3 tools/render.py"},
+  "devDependencies": {"luau-web": "1.5.1"}
+}
