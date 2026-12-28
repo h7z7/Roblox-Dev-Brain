@@ -1,7 +1,22 @@
 import fs from "node:fs"
 import { LuauState } from "luau-web"
 const state=await LuauState.createAsync()
+const check=process.argv.includes("--check")
+const read=path=>fs.readFileSync("examples/"+path+".luau","utf8")
+function emit(filename,code){
+    const path="demo/"+filename+".txt"
+    state.loadstring(code,path,true)
+    if(check){
+        if(!fs.existsSync(path) || fs.readFileSync(path,"utf8")!==code)
+            throw Error(path+" desatualizado. Execute npm run bundle.")
+    }else{
+        fs.mkdirSync("demo",{recursive:true})
+        fs.writeFileSync(path,code)
+    }
+}
 const names=[
+    ["client","ModuleScript","RDB_Pulse","portal/Pulse"],
+    ["client","LocalScript","RDB_Portal","portal/Portal.client"],
     ["client","ModuleScript","Runes","hud/Runes"],
     ["client","LocalScript","RunesDemo","hud/RunesDemo.client"],
     ["server","ModuleScript","Figures","atelier/Figures"],
@@ -10,9 +25,9 @@ const names=[
     ["server","Script","Practice","combat/Practice.server"],
     ["client","LocalScript","PracticeUI","combat/Practice.client"]
 ]
-for(const [folder,filename] of [["hud","Interface"],["atelier","Personagens"],["combat","Treino"]]){
+for(const [folder,filename] of [["hud","Interface"],["atelier","Personagens"],["combat","Treino"],["portal","Portal"]]){
 const lines=names.filter(row=>row[3].startsWith(folder+"/")).map(([where,kind,name,path])=>{
-    const source=fs.readFileSync("examples/"+path+".luau","utf8")
+    const source=read(path)
     if(source.includes("]====]")) throw Error(path)
     return 'add('+where+',"'+kind+'","'+name+'",[====[\n'+source+']====])'
 })
@@ -73,12 +88,32 @@ if not ok then
     for _,entry in ipairs(staged) do entry[1]:Destroy() end
     error(err)
 end
-print("RDB ${filename} instalado. Aperte Play.")
+print("RDB ${filename} instalado. ${folder==="portal"?"Configure RDB_Arco antes do Play.":"Aperte Play."}")
 end
 `
-state.loadstring(installer,"installer",true)
-fs.mkdirSync("demo",{recursive:true})
-fs.writeFileSync("demo/"+filename+".txt",installer)
+emit(filename,installer)
 }
+// Estes dois comandos são executados na hora, sem instalar scripts no jogo.
+emit("Inspecao",read("portal/Inspect"))
+const build=read("gesture/Build")
+const dependency="local Cast = require(script.Parent.Cast)"
+if(!build.includes(dependency)) throw Error("Confira a dependência Cast no gerador")
+emit("Gesto",`-- Gerado por tools/bundle.mjs. Use uma cópia de teste no modo de edição.
+do
+assert(not game:GetService("RunService"):IsRunning(), "Pare o Play")
+local rig = workspace:FindFirstChild("RDB_Rig")
+assert(rig and rig:IsA("Model"), "Use um rig de teste em Workspace/RDB_Rig")
+assert(not workspace:FindFirstChild("RDB_Gesto"), "RDB_Gesto já existe")
+local Cast = (function()
+${read("gesture/Cast")}
+end)()
+local build = (function()
+${build.replace(dependency, "")}
+end)()
+local clip = build(rig)
+clip.Parent = workspace
+print("[RDB] Sequência editável criada em Workspace/RDB_Gesto")
+end
+`)
 state.destroy()
-console.log("Instalador compilado")
+console.log(check ? "Comandos conferidos" : "Comandos gerados")

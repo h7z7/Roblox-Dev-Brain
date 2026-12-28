@@ -1,0 +1,23 @@
+{
+  "alvoStudsXYZ": [
+    12.8,
+    11.2,
+    4
+  ],
+  "centroDiscoY": 5.6,
+  "ladoDisco": 7.2,
+  "quadros": 16,
+  "ladoQuadro": 256,
+  "quadrosPorSegundo": 12,
+  "triangulos": 11312,
+  "objetosMesh": 1,
+  "uv": 1,
+  "verificado": "Reimportação Blender em CPU. Validação no Roblox pendente.",
+  "sha256": {
+    "Arco.fbx": "6d720d220a430feb0cac9bed71b452a6c62ffeb52b0080a271d55536bf429b47",
+    "Disco.png": "6de33ea863e1cfe770832964b406eb321c6f056877dec9269bfdfebd439e2b9d",
+    "GradeUV.png": "8631c3c069f9e5d2accd1aae4ad724cf1ee515843e12f2217af4cd2e82d746f3",
+    "Pedra.png": "e83b51cbd180d637d3aef2bf2260d93481e716c0f36b07b1100a16671a5cb1b5",
+    "Pulso.png": "f9b03d76b341ce70e5451493ea4c4af1064203988d854d5d9aca78928c66952a"
+  }
+}

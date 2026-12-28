@@ -21,6 +21,10 @@ local views,ready = {},{}
 local full,charge = 0,68
 local mode = ""
 local noticeUntil = 0
+local function caption(value)
+    if mode=="pad" and not views.hint1 then return "△  "..value end
+    return value
+end
 local function refresh()
     if not views.fill then return end
     local now = os.clock()
@@ -30,7 +34,7 @@ local function refresh()
         label.Text = t>0 and (t.."s") or name
     end
     if now < noticeUntil then return end
-    views.charge.Text = charge==100 and "ECLIPSE  •  PRONTA" or "ECLIPSE  "..charge.."%"
+    views.charge.Text = caption(charge==100 and "ECLIPSE  •  PRONTA" or "ECLIPSE  "..charge.."%")
 end
 local function activate(i)
     local now = os.clock()
@@ -40,7 +44,7 @@ local function activate(i)
     Tween:Create(button,TweenInfo.new(.25),{BackgroundTransparency=1}):Play()
     if i==5 then
         if charge<100 then
-            views.charge.Text = "FALTAM "..(100-charge).."%"
+            views.charge.Text = caption("FALTAM "..(100-charge).."%")
             noticeUntil = now + .7
             return
         end
@@ -72,7 +76,10 @@ local function rebuild()
         obj.BorderSizePixel = 0
         obj.ZIndex = z
         obj.BackgroundColor3 = Color3.fromHex(hex)
-        if id~="" then views[id]=obj obj.Name=id end
+        if id~="" then
+            views[id]=obj
+            obj.Name=id
+        end
         if action then
             obj.AutoButtonColor = false
             obj.Selectable = false
@@ -106,4 +113,7 @@ end)
 root:GetPropertyChangedSignal("AbsoluteSize"):Connect(rebuild)
 UIS:GetPropertyChangedSignal("PreferredInput"):Connect(rebuild)
 rebuild()
-while screen.Parent do task.wait(.2) refresh() end
+while screen.Parent do
+    task.wait(.2)
+    refresh()
+end

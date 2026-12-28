@@ -1,7 +1,7 @@
 -- ModuleScript Runes. Desenha em coordenadas inteiras da área útil.
 -- A mesma lista alimenta o Roblox e a prévia externa.
 local Runes = {}
-local ink, metal, light, gold = "100F22", "423961", "FFF0D3", "FFBD60"
+local ink, light, gold = "100F22", "FFF0D3", "FFBD60"
 local items = {
     {"Brasa","FF744A","8B354B",{
         "......a....",".....aa....","....aba....","....abba.a.","..a.abba.a.",
@@ -27,6 +27,8 @@ function Runes.draw(w,h,mode)
     local gap = math.max(4,round(side*.09))
     local width = side*4 + gap*3
     local left = math.floor((w-width)/2)
+    -- Controle conectado a um celular em retrato pode deixar a margem negativa.
+    local hints = pad and side>=64 and left-margin-gap>=math.max(100,round(side*1.4))
     local bottom = pad and round(h*.06) or (mode=="touch" and (vertical or small)) and math.min(158,round(h*.33)) or 12
     local y = h-bottom-side
     local unit = math.max(1, math.floor(side/27))
@@ -84,9 +86,9 @@ function Runes.draw(w,h,mode)
     for j=1,3 do
         rect(left+round(width*j/4),by+2*unit,unit,bh-4*unit,ink)
     end
-    label("charge",left,by,width,bh,light,"ECLIPSE  68%",math.min(bh*.60,width*.079))
+    label("charge",left,by,width,bh,light,(pad and not hints and "△  " or "").."ECLIPSE  68%",math.min(bh*.60,width*.079))
     rect(left,by,width,bh,gold,"action5")
-    if pad then
+    if hints then
         local lw = math.min(round(side*1.66),left-margin-gap)
         local lh = round(side*.34)
         for i,value in ipairs({"L1   Brasa","R1   Maré","□   Espinho","○   Raio","△   Eclipse"}) do

@@ -18,7 +18,7 @@ Siga um único toque do começo ao fim. Marque temporariamente com mensagens cur
 
 Na raiz, com Node 22 ou 24 e npm disponíveis, rode `npm ci --ignore-scripts` e `npm test`. O pacote luau-web compila os exemplos em Luau, executa módulos de lógica e inspeciona a geometria. Não implementa os serviços do Roblox. Para as prévias instale Pillow em um ambiente Python e rode `npm run preview`. Use a fonte DejaVu Sans Bold ou forneça o caminho de uma fonte equivalente em RDB_FONT.
 
-Execute `node tools/bundle.mjs` ao modificar os exemplos. O comando recria os três instaladores e verifica sintaxe. Confira o diff antes de substituir uma versão já editada. Edite os fontes em examples, evitando manter cópias divergentes em demo.
+Execute `node tools/bundle.mjs` ao modificar os exemplos. O comando recria os seis comandos e verifica sintaxe. Confira o diff antes de substituir uma versão já editada. Edite os fontes em examples, evitando manter cópias divergentes em demo.
 
 ## Matriz manual
 
@@ -51,3 +51,10 @@ Para trabalhos visuais, avalie originalidade 20, detalhe útil 20, leitura 20, f
 - **Simulado** — ambiente e limites.
 - **Pendente** — verificação física ou dependência indisponível.
 - **Instalação e reversão** — passos curtos e seguros.
+
+## Regressões da V2
+
+- Rode [as rotas e a memória](../tests/test_brain.py) com duas fichas temporárias. Repetir a criação deve preservar a primeira decisão. Um nome de projeto nunca pode apontar para fora da pasta de notas.
+- Execute [as simulações de cena](../tests/studio.luau) com Lune. A alteração controlada é de cinco graus por intervalo em oito intervalos. Confira 40° na peça, zero grau na imagem, variação de recorte e de brilho. No cliente simulado confira a fase 7 e o disco estático quando o carregamento do atlas exceder cinco segundos.
+- Confira [o atlas](../tests/test_assets.py). As bordas dos quadros precisam permanecer transparentes, as marcações externas paradas e o núcleo distinto nos 16 quadros.
+- Para evidência no aparelho, siga [o roteiro da ponte](ponte.md). A captura de edição e a confirmação do Play devem estar identificadas separadamente.

@@ -60,6 +60,7 @@ local function alive(model)
     local root = model:FindFirstChild("HumanoidRootPart")
     local h = model:FindFirstChildOfClass("Humanoid")
     if root and root:IsA("BasePart") and h and h.Health>0 then return root,h end
+    return nil, nil
 end
 local function nearest(character,root,attack)
     local ray = RaycastParams.new()
@@ -106,10 +107,16 @@ remote.OnServerEvent:Connect(function(p,action)
         if states[p]~=state or p.Character~=char or alive(char)~=root then return end
         if h.Sit or h.PlatformStand or (root.Position-start).Magnitude>attack.range then return end
         local target,pos = nearest(char,root,attack)
-        if not target then remote:FireClient(p,"Errou",state.charge) return end
+        if not target then
+            remote:FireClient(p,"Errou",state.charge)
+            return
+        end
         local old = target.Health
         target:TakeDamage(attack.damage)
-        if target.Health>=old then remote:FireClient(p,"Protegido",state.charge) return end
+        if target.Health>=old then
+            remote:FireClient(p,"Protegido",state.charge)
+            return
+        end
         Combo.confirm(state,attack)
         remote:FireClient(p,"Acerto −"..math.ceil(old-target.Health),state.charge,pos)
     end)

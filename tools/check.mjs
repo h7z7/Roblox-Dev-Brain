@@ -23,7 +23,9 @@ async function list(code){
 }
 const samples={}
 const dims=[[844,390,"touch"],[1280,720,"pad"],[390,760,"touch"],[1366,700,"pc"],
-  [568,260,"touch"],[320,480,"touch"],[1920,1080,"pad"],[1024,600,"pad"]]
+  [568,260,"touch"],[320,480,"touch"],[1920,1080,"pad"],[1024,600,"pad"],
+  [320,480,"pad"],[390,760,"pad"],[480,810,"pad"],[568,260,"pad"],
+  [412,915,"touch"],[960,540,"pad"],[800,600,"pc"],[740,320,"touch"]]
 const overlaps=([x,y,w,h],[a,b,c,d])=>x<a+c&&a<x+w&&y<b+d&&b<y+h
 for (const [w,h,m] of dims){
   const rows=await list('local data='+wrap("hud/Runes")+'.draw('+w+','+h+',"'+m+'")')
@@ -38,8 +40,11 @@ for (const [w,h,m] of dims){
       actions.push(rect)
     }
   }
-  assert.equal(actions.length,m==="pad"?10:5)
-  samples[w]={w,h,m,rows}
+  const compact=m==="pad" && (h>w || w===568)
+  assert.equal(actions.length,m==="pad" && !compact ? 10 : 5, JSON.stringify({w,h,m}))
+  if(compact) assert(rows.find(row=>row[0]==="charge")[6].includes("△"))
+  const key = Object.hasOwn(samples,w) ? w+"-"+m : w
+  samples[key]={w,h,m,rows}
 }
 const figures=[]
 for(let i=1;i<=3;i++){
@@ -50,5 +55,8 @@ for(let i=1;i<=3;i++){
 console.log("Layouts:",dims.length,"| Volumes:",figures.map(f=>f.length))
 fs.mkdirSync(".build",{recursive:true})
 fs.writeFileSync(".build/data.json",JSON.stringify({samples,figures}))
-console.log(await run("local test = (function()\n"+read("tests/combo.luau")+"\nend)()\nreturn test("+wrap("combat/Combo")+")"))
+for(const [test,source] of [["combo","combat/Combo"],["pulse","portal/Pulse"],["cast","gesture/Cast"]]){
+  const code = "local test = (function()\n"+read("tests/"+test+".luau")+"\nend)()\nreturn test("+wrap(source)+")"
+  console.log(await run(code))
+}
 state.destroy()

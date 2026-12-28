@@ -1,0 +1,56 @@
+[
+  {
+    "id": "portal",
+    "tags": "portal portais gira girando luzinha girar vórtice rodando rodar rotação disco anel runas pulso iluminação luz sombra estourada vermelho horizonte efeito vfx textura",
+    "pergunta": "O que se moveu entre duas amostras e o que ficou fixo?",
+    "arquivos": ["references/portal.md", "demo/Inspecao.txt", "examples/portal/Pulse.luau"]
+  },
+  {
+    "id": "malha",
+    "tags": "blender fbx glb obj malha malhas modelagem modelar mesh meshpart uv atlas textura texturas perdeu sumiu material materiais importar importação exportar exportação upload asset pedra surfaceappearance",
+    "pergunta": "Uma peça com UV e cor sobreviveu ao caminho até o Play?",
+    "arquivos": ["references/malhas.md", "assets/portal/manifesto.json", "tools/portal.py"]
+  },
+  {
+    "id": "gesto",
+    "tags": "animação animações animar rig r6 r15 pose poses gesto cotovelo ombro giradinha andar corrida correr pés juntas motor6d animationconstraint clipe keyframesequence",
+    "pergunta": "O rig observado tem quais juntas e em que instante a mão chega ao alvo?",
+    "arquivos": ["references/gestos.md", "examples/gesture/Cast.luau", "demo/Gesto.txt"]
+  },
+  {
+    "id": "movimento",
+    "tags": "gesto soco animação marcador impacto efeitos efeito vfx explosão partículas rastro chama fogo magia poder poderes câmera enquadramento tremor beam trail flipbook",
+    "pergunta": "A preparação e o contato são distinguíveis em velocidade normal?",
+    "arquivos": ["references/movimento.md", "references/portal.md"]
+  },
+  {
+    "id": "interface",
+    "tags": "hud ícone ícones ui gui interface interfaces botão botões pixel menu menus texto letras legibilidade controle ps4 gamepad toque loja pulo eclipse pequena pequeno pequenas",
+    "pergunta": "A ação certa continua legível e acessível com a menor área útil?",
+    "arquivos": ["references/interface.md", "examples/hud/Runes.luau", "examples/hud/RunesDemo.client.luau"]
+  },
+  {
+    "id": "personagens",
+    "tags": "personagem personagens guardião guardiões roupa armadura capa chapéu acessório acessórios silhueta silhuetas mago manequim blocudo",
+    "pergunta": "A silhueta ainda distingue função e equipamento sem cor?",
+    "arquivos": ["references/personagens.md", "examples/atelier/Figures.luau", "previews/atelier.png"]
+  },
+  {
+    "id": "combate",
+    "tags": "m1 acerto golpe dano hitbox defesa combo combate espada atacar ataque luta servidor remote remoteevent ult carga cooldown parry",
+    "pergunta": "Quem confirmou o acerto e quantas vezes a carga mudou?",
+    "arquivos": ["references/combate.md", "examples/combat/Combo.luau", "tests/combo.luau"]
+  },
+  {
+    "id": "mundo",
+    "tags": "mapa mapas arena lobby cenário cenario ambiente npc npcs boss bot bots rodada rodadas votação salvar save datastore fps desempenho memória lag celular android otimizar otimização",
+    "pergunta": "Qual caminho ou estado precisa continuar funcional no pior caso?",
+    "arquivos": ["references/sistemas.md", "references/malhas.md"]
+  },
+  {
+    "id": "testes",
+    "tags": "ponte rustudio captura print editor log output play teste testes erro bug bugs falha falhou travou depurar quebra regressão renascer respawn morrer desempenho evidência",
+    "pergunta": "Em qual ambiente surgiu o último sinal observável?",
+    "arquivos": ["references/testes.md", "references/ponte.md", "demo/Inspecao.txt"]
+  }
+]

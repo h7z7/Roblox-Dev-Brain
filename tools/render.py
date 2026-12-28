@@ -92,4 +92,4 @@ for i in range(3):
 assert len(set(masks))==3, "Silhuetas repetidas"
 gallery()
 for key in data["samples"]:
-    hud(int(key),{"844":"mobile","1280":"ps4","390":"portrait"}.get(key))
+    hud(key,{"844":"mobile","1280":"ps4","390":"portrait","390-pad":"controle-vertical"}.get(key))

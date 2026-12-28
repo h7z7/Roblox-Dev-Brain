@@ -50,3 +50,9 @@ Para telas grandes com muitos sprites, exporte arte original em atlas, use Image
 Use Activated para botões acessíveis por toque e mouse. Para comandos de partida por controle, faça o mapeamento direto e impeça disparos enquanto houver menu, chat ou objeto selecionado. Em menus navegáveis, configure Selectable e NextSelectionUp/Down/Left/Right. Um clique não deve chegar também ao ataque básico. Ao segurar defesa, trate soltura, perda de foco, desconexão e morte.
 
 Fontes oficiais — [contêineres](https://create.roblox.com/docs/ui/on-screen-containers), [controle](https://create.roblox.com/docs/input/gamepad), [entrada preferida](https://create.roblox.com/docs/reference/engine/classes/UserInputService#PreferredInput).
+
+## Controle em área estreita
+
+![Simulação vertical com atalhos nos botões](../previews/controle-vertical.png)
+
+Um telefone pode estar em retrato com controle conectado. Meça a sobra entre a última carta e a margem antes de criar a coluna de dicas. No HUD Eclipse, quando essa sobra não comporta uma linha, os atalhos ficam nas cartas e o triângulo aparece na barra. Teste 320 × 480, 390 × 760 e 480 × 810. Volte à horizontal e confira se o foco, a carga e as recargas continuam coerentes.

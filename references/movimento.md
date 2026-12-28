@@ -54,3 +54,7 @@ Para a ult Eclipse, comece com um anel de aviso e centro vazio. Sincronize raio,
 Câmera de impacto é opcional. Permita desligar tremor e reduzir movimento. Use um deslocamento que decai até a identidade, aplicado depois da câmera padrão. Ao sair de uma cena, restaure CameraType, CameraSubject e FieldOfView, mesmo com morte no meio. Remova qualquer BindToRenderStep instalado pela cena.
 
 Referências — [animações](https://create.roblox.com/docs/animation/using), [Motor6D](https://create.roblox.com/docs/reference/engine/classes/Motor6D), [câmera](https://create.roblox.com/docs/reference/engine/classes/Camera).
+
+## Prática da V2
+
+Para comparar o mesmo lançamento nos dois rigs, use o [ensaio de 920 ms](gestos.md). Para distinguir movimento desenhado de rotação do objeto, use a [inspeção do portal](portal.md). Experimente desligar cada camada do efeito separadamente. Se a direção do ataque sumir ao tirar o brilho, revise a trajetória e o contorno antes de aumentar a luz.

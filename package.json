@@ -1,7 +1,12 @@
 {
   "name": "roblox-dev-brain",
   "private": true,
-  "version": "1.0.0",
-  "scripts": {"test": "node tools/check.mjs", "preview": "npm test && python3 tools/render.py"},
+  "version": "2.0.0",
+  "scripts": {
+    "test": "node tools/check.mjs && node tools/bundle.mjs --check && node tools/verify.mjs",
+    "bundle": "node tools/bundle.mjs",
+    "preview": "npm test && python3 tools/render.py",
+    "test:python": "python3 -m unittest discover -s tests -v"
+  },
   "devDependencies": {"luau-web": "1.5.1"}
 }
